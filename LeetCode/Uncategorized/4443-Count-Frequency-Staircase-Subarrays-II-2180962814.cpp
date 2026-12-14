@@ -1,0 +1,1 @@
+class Solution{public:int countStaircase(vector<int>&nums){int n=nums.size(),r=0;vector<int>c(100001,0),p(100001,0);for(int i=0;i<n;i++){int k=0,g=0,e=i-1;for(int j=i;j<n;j++){int x=nums[j];if(c[x]==0){if(k>=320)break;p[x]=++k;}else if(c[x]==p[x])break;c[x]++;e=j;if(c[x]==p[x])g++;if(g==k)r++;}for(int j=i;j<=e;j++)c[nums[j]]=0;}return r;}};
